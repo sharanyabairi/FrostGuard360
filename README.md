@@ -1,60 +1,55 @@
 # FrostGuard 360
 
-FrostGuard 360 is a winter-travel planning prototype for traveller preparation, vehicle readiness, weather-aware journey planning, and optional AI safety guidance. The existing vanilla HTML/CSS/JavaScript dashboard is served by a small Node.js/Express backend that invokes Amazon Bedrock only when configured.
+FrostGuard 360 is a winter-travel planning prototype that brings trip planning, weather forecasts, estimated routes, preparation checklists, explainable risk findings, saved trips, and optional AI guidance into one dashboard.
 
-## Current workspace and architecture
+## Features
 
-The application is the nested `FrostGuard360` folder. Its current application files are:
+- Plan one-way or round trips with traveller and vehicle details.
+- Review destination forecasts from Open-Meteo and estimated routes from OSRM.
+- Explore human, vehicle, and journey preparation guidance with transparent risk evidence.
+- Save and manage analyzed trips and in-app notifications in SQLite.
+- Ask an optional trip-grounded assistant powered by Amazon Bedrock.
 
-```text
-FrostGuard360/
-├── .env.example             # Server configuration names and safe defaults
-├── .gitignore               # Excludes local environment files and dependencies
-├── app.js                   # UI, trip analysis, saved-trip lifecycle, and session-only chat
-├── index.html               # Dashboard and assistant interface
-├── risk-analysis.js         # Explainable, rule-based trip-risk assessment
-├── package.json             # Node scripts and server dependencies
-├── package-lock.json        # Locked npm dependency versions
-├── README.md
-├── server/
-│   ├── app.js               # Express routes and allow-listed frontend files
-│   ├── assistant.test.js    # Backend/API tests with mocked Bedrock
-│   ├── bedrock-assistant.js # Server-only Bedrock Converse service
-│   ├── config.js            # Environment configuration validation
-│   ├── database.js          # SQLite initialization outside public files
-│   ├── index.js             # Local server startup
-│   ├── risk-analysis.test.js # Controlled risk-engine fixture tests
-│   ├── schema.sql           # Local SQLite schema
-│   ├── trip-repository.js   # Parameterized SQLite data-access layer
-│   ├── trip-routes.js       # Validated saved-trip REST API
-│   ├── trip-validation.js   # Trip and completed-analysis validation
-│   ├── trips.test.js        # Isolated temporary-database tests
-│   └── validate-chat.js     # Request and trip-context validation
-├── styles.css               # Responsive dark navy and cyan visual theme
-└── node_modules/            # Installed dependencies; not committed
+This is a planning prototype, not an emergency, medical, traffic, or vehicle-diagnostic service. Forecasts and route times are estimates; follow official advisories. The app has no user accounts or per-user data boundaries.
+
+## Quick start
+
+Requirements: Node.js 20 or newer and npm.
+
+```sh
+npm ci
+npm run dev
 ```
 
-The parent workspace also contains a `.vscode/settings.json` and a Python `.venv`; neither is used by this Node.js application. SQLite persistence is implemented for local development. No user-account system has been added.
+Open [http://localhost:3000](http://localhost:3000). Trip analysis needs an internet connection for Open-Meteo and OSRM. The dashboard and trip-planning features work without AWS; Bedrock is optional and requires server-side AWS credentials, a region, and model access. Copy `.env.example` to `.env` only if you need to configure local server settings.
 
-### What works today
+Run the automated tests with:
 
-- The page provides trip planning, traveller and vehicle inputs, weather and route result panels, general safety advice, and a downloadable text report.
-- `app.js` calls the Open-Meteo Geocoding and Forecast APIs and the public OSRM driving-route endpoint directly from the browser. These real network requests require an internet connection and can fail or be rate-limited.
-- The Express server serves the frontend and provides the AI assistant API. Bedrock answers are only generated when AWS region, model ID, credentials, and model access are configured; otherwise the API returns a clear unavailable error.
-- Transparent Risk Analysis summarizes weather, forecast visibility, human preparation, vehicle preparedness, and journey findings from the latest successful trip analysis. It reports categories and evidence, not a numeric composite risk score.
-- The UI and responsive styling are already established. Keep `index.html` and `styles.css` as the design baseline and evolve them rather than replacing them.
-- Safety scores are explicitly described as illustrative, and the page includes appropriate limitations and emergency-advice disclaimers.
+```sh
+npm test
+```
 
-### Gaps and improvements to address in later phases
+## Technology
 
-- The transparent Human, Vehicle, and Journey recommendations remain rule-based. Only the optional chat endpoint uses Bedrock; it does not replace those findings.
-- Successfully analyzed trips and their route, weather, protection, journey, and risk-analysis snapshots are stored in local SQLite. The active planner state and chat history remain in page memory and are cleared on refresh.
-- Location names and coordinates are sent to Open-Meteo and OSRM from the browser. Saved trip details, including traveller categories and optional notes, are stored in the local SQLite database after analysis; there are no accounts or per-user access controls.
-- Open-Meteo currently provides a bounded forecast window. The trip planner now rejects a selected date outside the dates returned for that destination instead of substituting another day's forecast.
-- Current risk scores are simple weather-based heuristics. The route score does not analyze route segments, road conditions, closures, or live traffic. They must remain clearly labelled as indicative until a validated methodology and appropriate data sources exist.
-- Visibility is forecast data when available, not a verified road-level observation. OSRM gives an indicative route and duration, not live traffic or road status.
-- The vehicle make/model catalog is a small hard-coded sample and advice is general, not vehicle-specific. Catalog completeness and recommendation claims need review before production use.
-- Automated Node tests cover the backend assistant contract and the risk engine's controlled rule fixtures. They do not replace browser checks or live Open-Meteo/OSRM/Bedrock validation.
+- Frontend: vanilla HTML, CSS, and JavaScript
+- Backend: Node.js and Express
+- Persistence: SQLite via `better-sqlite3`
+- Optional AI: Amazon Bedrock Runtime
+- External data: Open-Meteo forecasts and OSRM route estimates
+
+## Project layout
+
+```text
+.
+├── app.js, index.html, styles.css
+├── risk-analysis.js
+├── server/           # Express API, SQLite persistence, Bedrock integration, tests
+├── render.yaml       # Render Blueprint for a free web service
+├── Dockerfile
+└── HACKATHON_SUBMISSION.md
+```
+
+For the hackathon demo flow and slide outline, see [HACKATHON_SUBMISSION.md](./HACKATHON_SUBMISSION.md). Detailed implementation notes and limitations follow below.
 
 ## Recommended architecture
 
@@ -438,7 +433,7 @@ The Notification Center is available from the dashboard sidebar and top-bar bell
 
 ## Staged development plan
 
-Build and verify one phase at a time. The dashboard, trip-planning UI, client-side weather intelligence, Human Protection, Vehicle Protection, Journey & Fog Safety, optional Bedrock Safety Assistant, transparent Risk Analysis, local SQLite persistence, and in-app notification center are implemented; deployment remains future work.
+Build and verify one phase at a time. The dashboard, trip-planning UI, client-side weather intelligence, Human Protection, Vehicle Protection, Journey & Fog Safety, optional Bedrock Safety Assistant, transparent Risk Analysis, local SQLite persistence, and in-app notification center are implemented. A Render free-tier Blueprint is provided; durable hosted storage and production authentication remain future work.
 
 1. **Project baseline and backend foundation** — preserve the existing visual layout; establish Node/Express scripts, configuration, and a basic health check. No safety modules are rewritten in this phase.
 2. **Weather integration through the backend** — proxy Open-Meteo geocoding/forecast calls, validate dates and locations, and show clear unavailable/out-of-range states instead of substituting unrelated forecast data.
@@ -447,7 +442,7 @@ Build and verify one phase at a time. The dashboard, trip-planning UI, client-si
 5. **Journey and risk analysis** — Journey & Fog Safety was completed in Step 7; the transparent five-category rule engine was added in Step 9 with documented thresholds and missing-data handling.
 6. **Local persistence** — completed in Step 10 with SQLite, a repository layer, validated CRUD endpoints, and saved-trip controls. Authentication and DynamoDB remain out of scope.
 7. **AI Safety Assistant** — implemented as an optional server-side Bedrock Converse integration with validated trip context, clear unavailable states, and no fabricated fallback answers.
-8. **Quality and deployment readiness** — add focused tests, accessibility/error-state checks, security review of configuration and data flow, and decide on an appropriate deployment/provider plan.
+8. **Quality and deployment readiness** — add focused tests, accessibility/error-state checks, security review of configuration and data flow, and configure durable hosted storage and authentication before production use.
 
 ## Run the application in VS Code
 
@@ -458,32 +453,23 @@ Build and verify one phase at a time. The dashboard, trip-planning UI, client-si
 5. Allow network access for Open-Meteo and OSRM to analyze trips. Bedrock requires the separate AWS setup above; it is optional for the rest of the app.
 6. Run the backend tests with `npm test`.
 
-## AWS and cloud deployment preparation
+## Deploy to Render
 
-The recommended hackathon architecture is a **single Express monolith deployed on AWS Elastic Beanstalk**:
+The repository includes [`render.yaml`](./render.yaml) for a single Node.js web service. To deploy:
 
-```text
-Browser
-  ├── Static frontend and /api routes ── Express on Elastic Beanstalk
-  │                                         ├── SQLite data directory
-  │                                         └── Amazon Bedrock Runtime
-  ├── Open-Meteo forecast/geocoding
-  └── OSRM route estimates
-```
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the public repository, and apply the `render.yaml` configuration.
+3. Wait for the service health check at `/api/health` to pass, then open the public `onrender.com` URL shown in the Render dashboard.
 
-Elastic Beanstalk is the simplest option because it supports an existing Node.js process, HTTPS through a load balancer/certificate, environment variables, health checks, and CloudWatch logs. A Docker image is also provided for deployment tooling that can run the same container.
+The Blueprint uses Render's free web-service plan and deploys to Singapore. Free services spin down after inactivity and their local files are discarded when they restart, redeploy, or spin down. **Saved trips and notifications in the hosted SQLite database are temporary**; this setup is for a demo, not durable storage. Persistent storage requires a paid service with a disk or a separately configured database.
 
-- Use one running instance for the hackathon demo.
-- Attach a persistent writable data directory or Elastic File System volume for SQLite.
-- Do not use App Runner's ephemeral local filesystem for SQLite persistence.
-- Keep the existing SQLite schema and repository layer unless persistence requirements grow beyond a single instance.
-- Do not add DynamoDB or RDS migrations without a separate data-migration and backup plan.
-- Configure HTTPS at the load balancer or reverse proxy.
-- Grant the runtime IAM role `bedrock:InvokeModel` for the exact model/inference profile ARN or resource scope.
-- Do not put AWS access keys in `.env`, image layers, source code, or the frontend.
-- Enable CloudWatch request and application logs.
+The public demo has no authentication or per-user data isolation. Do not enter real personal or sensitive trip information. Bedrock remains unavailable until AWS credentials, region, and model access are configured as Render environment settings; never commit credentials.
 
-The container entry point is [Dockerfile](./Dockerfile). Run it locally with:
+## AWS and container deployment notes
+
+The app can also run as a single Express service on AWS Elastic Beanstalk or through the included [Dockerfile](./Dockerfile). For a production deployment, configure HTTPS, least-privilege Bedrock access, logs, and durable storage for SQLite (or migrate to a shared database before scaling). Do not put AWS credentials in source code or image layers.
+
+To run the container locally:
 
 ```powershell
 docker build -t frostguard360 .
