@@ -2,6 +2,8 @@
 
 FrostGuard 360 is a winter-travel planning prototype that brings trip planning, weather forecasts, estimated routes, preparation checklists, explainable risk findings, saved trips, and optional AI guidance into one dashboard.
 
+**Live demo:** [Open FrostGuard 360](https://frostguard360.onrender.com) (Render Free may take about a minute to wake after inactivity.)
+
 ## Features
 
 - Plan one-way or round trips with traveller and vehicle details.
