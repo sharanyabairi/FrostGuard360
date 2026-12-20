@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+coverage/
+*.log
+Dockerfile.local
+aws-exports.js
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db

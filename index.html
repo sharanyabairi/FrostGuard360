@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071827" />
+  <meta name="description" content="Plan winter journeys and review weather-aware travel preparation." />
+  <title>FrostGuard 360 | Winter Travel Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand sidebar-brand" href="#overview" data-view="overview" aria-label="FrostGuard 360 overview">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span><b>FrostGuard <em>360</em></b><small>WINTER TRAVEL SAFETY</small></span>
+      </a>
+
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <a class="nav-link" href="#overview" data-view="overview"><span class="nav-icon" aria-hidden="true">▦</span><span>Overview</span></a>
+        <a class="nav-link" href="#planner" data-view="planner"><span class="nav-icon" aria-hidden="true">⌁</span><span>Plan a Trip</span></a>
+        <a class="nav-link" href="#human-protection" data-view="human-protection"><span class="nav-icon" aria-hidden="true">♙</span><span>Human Protection</span></a>
+        <a class="nav-link" href="#vehicle-protection" data-view="vehicle-protection"><span class="nav-icon" aria-hidden="true">▰</span><span>Vehicle Protection</span></a>
+        <a class="nav-link" href="#journey" data-view="journey"><span class="nav-icon" aria-hidden="true">◉</span><span>Journey Intelligence</span></a>
+        <a class="nav-link" href="#risk-analysis" data-view="risk-analysis"><span class="nav-icon" aria-hidden="true">◇</span><span>Risk Analysis</span></a>
+        <a class="nav-link" href="#assistant" data-view="assistant"><span class="nav-icon" aria-hidden="true">✧</span><span>AI Safety Assistant</span></a>
+        <a class="nav-link" href="#notifications" data-view="notifications"><span class="nav-icon" aria-hidden="true">♢</span><span>Notifications</span><span class="nav-unread-badge" id="sidebarUnreadBadge" hidden>0</span></a>
+        <a class="nav-link" href="#trips" data-view="trips"><span class="nav-icon" aria-hidden="true">▤</span><span>My Trips</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <nav class="sidebar-nav sidebar-bottom" aria-label="Preferences">
+        <a class="nav-link" href="#settings" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-status"><span class="status-mark" aria-hidden="true">●</span><span><b>Prototype workspace</b><small>Weather and route data load on analysis</small></span></div>
+    </aside>
+
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+
+    <div class="main-column">
+      <header class="app-topbar">
+        <button class="mobile-menu-button" id="sidebarToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="topbar-context">
+          <span class="topbar-kicker">FROSTGUARD 360</span>
+          <span class="topbar-current" id="currentSectionTitle">Overview</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="notification-shortcut" id="notificationBell" type="button" aria-label="Open notification center">
+            <span aria-hidden="true">♢</span><span class="notification-unread-badge" id="notificationUnreadBadge" hidden>0</span>
+          </button>
+          <div class="topbar-profile" aria-label="Current profile: Guest">
+            <span class="profile-avatar" aria-hidden="true">G</span>
+            <span><b>Guest</b><small>Personal workspace</small></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main" id="main-content">
+        <section class="view-section is-active" id="overview" aria-labelledby="overviewTitle">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR WINTER TRAVEL DESK</p><h1 id="overviewTitle">Welcome to FrostGuard 360</h1><p class="page-subtitle">A clearer view of your winter journey, from preparation to the road ahead.</p></div>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>＋ <span>New trip</span></a>
+          </div>
+
+          <section class="welcome-banner" aria-labelledby="bannerTitle">
+            <div class="banner-copy">
+              <span class="banner-label"><span aria-hidden="true">✦</span> WINTER TRAVEL, BETTER PREPARED</span>
+              <h2 id="bannerTitle">A safer journey<br><em>starts before you go.</em></h2>
+              <p>Plan your route, check available forecast information, and prepare your people and vehicle for the conditions.</p>
+              <a class="btn btn-banner" href="#planner" data-view="planner" data-new-trip>Plan your journey <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="banner-art" aria-hidden="true">
+              <div class="banner-orbit"></div><div class="banner-mountain mountain-one"></div><div class="banner-mountain mountain-two"></div>
+              <div class="banner-road"></div><span class="banner-snow snow-one">✳</span><span class="banner-snow snow-two">✳</span><span class="banner-car">🚙</span>
+              <div class="banner-art-label"><span>360°</span><small>TRAVEL AWARENESS</small></div>
+            </div>
+          </section>
+
+          <div class="stats-grid" aria-label="Trip and forecast overview">
+            <article class="metric-card">
+              <div class="metric-icon cyan-icon" aria-hidden="true">⌁</div>
+              <div class="metric-label">TRIP ANALYSES</div>
+              <div class="metric-value" id="tripCount">0</div>
+              <div class="metric-note">Completed this session</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon blue-icon" aria-hidden="true">☁</div>
+              <div class="metric-label">CURRENT DESTINATION WEATHER</div>
+              <div class="metric-value metric-value-small" id="dashboardWeatherMetric">—</div>
+              <div class="metric-note" id="dashboardWeatherMetricNote">Run an analysis to load Open-Meteo data</div>
+            </article>
+            <article class="metric-card metric-card-action">
+              <div class="metric-icon green-icon" aria-hidden="true">✓</div>
+              <div class="metric-label">NEXT STEP</div>
+              <div class="metric-value metric-value-small">Plan ahead</div>
+              <a class="metric-link" href="#planner" data-view="planner" data-new-trip>Build a trip plan <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+
+          <div class="section-title-row">
+            <div><p class="eyebrow">AT A GLANCE</p><h2>Safety overview</h2></div>
+            <a class="text-link" href="#journey" data-view="journey">View journey insights <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="safety-grid">
+            <a class="safety-card" href="#human-protection" data-view="human-protection">
+              <span class="safety-card-icon cyan-icon" aria-hidden="true">♙</span><span class="safety-card-label">HUMAN PREPARATION</span>
+              <strong id="dashboardHumanScore">—</strong><span class="safety-card-note" id="dashboardHumanSummary">Run a trip analysis to see your summary</span>
+              <span class="safety-card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="safety-card" href="#vehicle-protection" data-view="vehicle-protection">
+              <span class="safety-card-icon blue-icon" aria-hidden="true">▰</span><span class="safety-card-label">VEHICLE READINESS</span>
+              <strong id="dashboardVehicleScore">—</strong><span class="safety-card-note" id="dashboardVehicleSummary">Run a trip analysis to see your summary</span>
+              <span class="safety-card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="safety-card" href="#journey" data-view="journey">
+              <span class="safety-card-icon green-icon" aria-hidden="true">⌁</span><span class="safety-card-label">WEATHER & ROUTE</span>
+              <strong id="dashboardRouteScore">—</strong><span class="safety-card-note" id="dashboardRouteSummary">Run a trip analysis to see your summary</span>
+              <span class="safety-card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="overview-grid">
+            <article class="dashboard-card weather-overview-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">LATEST DESTINATION</p><h2>Weather overview</h2></div>
+                <span class="card-heading-icon" id="dashboardWeatherIcon" aria-hidden="true">☁</span>
+              </div>
+              <div class="weather-empty-state" id="dashboardWeatherEmpty">
+                <span class="empty-weather-icon" aria-hidden="true">☁</span>
+                <div><b>No forecast loaded</b><p>Weather appears here after a trip analysis. No live conditions are shown until then.</p></div>
+              </div>
+              <div class="dashboard-weather-data" id="dashboardWeatherData" hidden>
+                <div class="dashboard-weather-primary"><strong id="dashboardTemperature">—</strong><span id="dashboardWeatherDescription">—</span></div>
+                <div class="dashboard-weather-place"><span aria-hidden="true">⌖</span><b id="dashboardWeatherPlace">—</b><small id="dashboardForecastDate">—</small></div>
+                <div class="dashboard-weather-details"><span>Feels like <b id="dashboardFeelsLike">—</b></span><span>Wind <b id="dashboardWind">—</b></span><span>Humidity <b id="dashboardHumidity">—</b></span></div>
+              </div>
+              <a class="card-footer-link" href="#planner" data-view="planner" data-new-trip>Check a destination <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="dashboard-card recent-overview-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">THIS SESSION</p><h2>Recent trip analyses</h2></div>
+                <a class="text-link" href="#trips" data-view="trips">View all <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="recent-empty-state" id="recentTripsEmpty">
+                <span class="empty-list-icon" aria-hidden="true">▤</span><b>No trips analyzed yet</b>
+                <p>Your completed trip analyses will appear here for this browser session.</p>
+                <a class="btn btn-secondary" href="#planner" data-view="planner" data-new-trip>Plan your first trip</a>
+              </div>
+              <div class="recent-trip-list" id="recentTripsOverview"></div>
+            </article>
+          </div>
+
+          <div class="section-title-row quick-actions-heading">
+            <div><p class="eyebrow">GET STARTED</p><h2>Quick actions</h2></div>
+          </div>
+          <div class="quick-actions-grid">
+            <a class="quick-action-card" href="#planner" data-view="planner" data-new-trip><span class="quick-action-icon cyan-icon" aria-hidden="true">＋</span><span><b>Plan a journey</b><small>Enter trip and vehicle details</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+            <a class="quick-action-card" href="#journey" data-view="journey"><span class="quick-action-icon blue-icon" aria-hidden="true">◉</span><span><b>Journey intelligence</b><small>Review your latest analysis</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+            <a class="quick-action-card" href="#risk-analysis" data-view="risk-analysis"><span class="quick-action-icon green-icon" aria-hidden="true">◇</span><span><b>Transparent risk analysis</b><small>See rules, evidence and limitations</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+            <a class="quick-action-card" href="#assistant" data-view="assistant"><span class="quick-action-icon violet-icon" aria-hidden="true">✧</span><span><b>AI safety assistant</b><small>Ask about your latest analyzed trip</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="view-section" id="planner" aria-labelledby="plannerTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">PLAN WITH THE CONDITIONS IN MIND</p><h1 id="plannerTitle">Build your winter travel plan</h1><p class="page-subtitle">Add your journey, vehicle, and traveller details, then review them before analysis.</p></div>
+          </div>
+          <div class="section-heading planner-heading">
+            <div><div class="eyebrow">TRIP SETUP</div><h2>Plan the details that matter</h2><p>Required fields are marked. Review your trip before any weather or route requests are made.</p></div>
+          </div>
+          <div class="form-alert" id="tripFormError" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+          <form id="tripForm" class="planner-card" novalidate>
+            <div id="tripFormFields">
+              <fieldset class="planner-step-card">
+                <legend><span class="step-number">01</span><span><b>Trip details</b><small>Route and timing</small></span></legend>
+                <div class="form-grid planner-grid">
+                  <label class="field field-wide" for="pickup"><span class="field-label">STARTING LOCATION <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">⌖</span><input id="pickup" name="pickup" placeholder="e.g. Hyderabad" value="Hyderabad" autocomplete="address-level2" required /></div></label>
+                  <label class="field field-wide" for="dropoff"><span class="field-label">DESTINATION <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">⚑</span><input id="dropoff" name="dropoff" placeholder="e.g. Ooty, Tamil Nadu" autocomplete="address-level2" required /></div></label>
+                  <label class="field" for="travelDate"><span class="field-label">TRAVEL DATE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">▦</span><input id="travelDate" name="travelDate" type="date" required /></div><small>Forecast availability is checked for this exact date.</small></label>
+                  <label class="field" for="departureTime"><span class="field-label">PREFERRED DEPARTURE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">◷</span><input id="departureTime" name="departureTime" type="time" value="09:00" required /></div><small>Hourly weather uses the corresponding local forecast hour.</small></label>
+                  <label class="field field-wide" for="tripDirection"><span class="field-label">JOURNEY TYPE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">⇄</span><select id="tripDirection" name="tripDirection" required><option value="one-way" selected>One-way</option><option value="round-trip">Round trip</option></select></div></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="planner-step-card">
+                <legend><span class="step-number step-number-blue">02</span><span><b>Vehicle details</b><small>Select the closest available match</small></span></legend>
+                <div class="form-grid planner-grid">
+                  <label class="field" for="vehicleType"><span class="field-label">VEHICLE TYPE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">🚘</span><select id="vehicleType" name="vehicleType" required><option value="Car">Car</option><option value="Bike">Bike</option><option value="SUV">SUV</option><option value="Bus">Bus</option><option value="Truck">Truck</option><option value="EV">Electric Vehicle</option></select></div></label>
+                  <label class="field" for="fuelType"><span class="field-label">FUEL / POWER TYPE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">⛽</span><select id="fuelType" name="fuelType" required><option>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>Electric</option><option>Hybrid</option></select></div></label>
+                  <label class="field" for="brand"><span class="field-label">VEHICLE BRAND <i>Optional</i></span><div class="input-wrap"><span aria-hidden="true">✧</span><select id="brand" name="brand"><option value="">Select brand</option></select></div></label>
+                  <label class="field field-extra" id="brandOtherField" for="brandOther" hidden><span class="field-label">ENTER BRAND <i>Required when Other is selected</i></span><div class="input-wrap"><span aria-hidden="true">✎</span><input id="brandOther" name="brandOther" placeholder="Enter your vehicle brand" autocomplete="organization" /></div></label>
+                  <label class="field" for="model"><span class="field-label">VEHICLE MODEL <i>Optional</i></span><div class="input-wrap"><span aria-hidden="true">▣</span><select id="model" name="model"><option value="">Choose brand first</option></select></div><small>Names only; no model specifications are inferred.</small></label>
+                  <label class="field field-extra" id="modelOtherField" for="modelOther" hidden><span class="field-label">ENTER MODEL <i>Required when Other is selected</i></span><div class="input-wrap"><span aria-hidden="true">✎</span><input id="modelOther" name="modelOther" placeholder="Enter your vehicle model" /></div></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="planner-step-card">
+                <legend><span class="step-number step-number-green">03</span><span><b>Traveller details</b><small>Counts must add up to the total</small></span></legend>
+                <div class="form-grid planner-grid traveller-grid">
+                  <label class="field" for="travellerTotal"><span class="field-label">TOTAL TRAVELLERS <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">♙</span><input id="travellerTotal" name="travellerTotal" type="number" min="1" step="1" value="2" required inputmode="numeric" /></div></label>
+                  <label class="field" for="adultCount"><span class="field-label">ADULTS</span><div class="input-wrap"><span aria-hidden="true">♙</span><input id="adultCount" name="adultCount" type="number" min="0" step="1" value="2" required inputmode="numeric" /></div></label>
+                  <label class="field" for="childrenCount"><span class="field-label">CHILDREN</span><div class="input-wrap"><span aria-hidden="true">♧</span><input id="childrenCount" name="childrenCount" type="number" min="0" step="1" value="0" required inputmode="numeric" /></div></label>
+                  <label class="field" for="seniorCount"><span class="field-label">SENIOR CITIZENS</span><div class="input-wrap"><span aria-hidden="true">♧</span><input id="seniorCount" name="seniorCount" type="number" min="0" step="1" value="0" required inputmode="numeric" /></div></label>
+                  <label class="field field-wide" for="assistanceRequirements"><span class="field-label">SPECIAL ASSISTANCE REQUIREMENTS <i>Optional</i></span><textarea id="assistanceRequirements" name="assistanceRequirements" rows="3" maxlength="500" placeholder="Share any assistance or accessibility needs to include in your trip summary."></textarea><small>This note is saved with the trip after analysis and is not sent to weather or route providers.</small></label>
+                  <p class="traveller-count-note" id="travellerCountNote" aria-live="polite">2 travellers total: 2 adults, 0 children, 0 senior citizens.</p>
+                </div>
+              </fieldset>
+
+              <fieldset class="planner-step-card">
+                <legend><span class="step-number step-number-violet">04</span><span><b>Trip preferences</b><small>Optional context for your plan</small></span></legend>
+                <div class="form-grid planner-grid">
+                  <label class="field field-wide" for="tripStyle"><span class="field-label">TRIP TYPE <i>Required</i></span><div class="input-wrap"><span aria-hidden="true">◇</span><select id="tripStyle" name="tripStyle" required><option>Family trip</option><option>Friends trip</option><option>Solo trip</option><option>Business trip</option></select></div></label>
+                  <label class="field field-wide" for="travelRequirements"><span class="field-label">ADDITIONAL TRAVEL REQUIREMENTS <i>Optional</i></span><textarea id="travelRequirements" name="travelRequirements" rows="3" maxlength="500" placeholder="Add any other context you want included in the trip summary."></textarea></label>
+                </div>
+              </fieldset>
+
+              <div class="form-footer planner-form-footer">
+                <div class="privacy-note"><span aria-hidden="true">ⓘ</span> Location names and coordinates are sent to Open-Meteo and OSRM for analysis. Trip details are saved locally only after successful analysis; there are no accounts or per-user access controls.</div>
+                <button class="btn btn-primary" type="submit" id="reviewTripBtn">Review trip <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <section class="trip-summary-card" id="tripSummary" aria-labelledby="tripSummaryTitle" hidden>
+              <div class="summary-heading"><span class="summary-heading-icon" aria-hidden="true">✓</span><div><p class="eyebrow">REVIEW BEFORE ANALYSIS</p><h2 id="tripSummaryTitle">Your trip summary</h2><p>Confirm the details below. Weather and route requests start only when you choose Analyze My Trip.</p></div></div>
+              <div class="trip-summary-grid">
+                <article class="trip-summary-item summary-route"><span class="summary-icon" aria-hidden="true">⌁</span><div><small>ROUTE</small><b id="summaryRoute">—</b><span id="summaryDirection">—</span></div></article>
+                <article class="trip-summary-item"><span class="summary-icon" aria-hidden="true">◷</span><div><small>DATE & DEPARTURE</small><b id="summaryDateTime">—</b><span id="summaryTimeZoneNote">Departure time is local to your selected route locations.</span></div></article>
+                <article class="trip-summary-item"><span class="summary-icon" aria-hidden="true">🚘</span><div><small>VEHICLE</small><b id="summaryVehicle">—</b><span id="summaryVehicleMakeModel">—</span></div></article>
+                <article class="trip-summary-item"><span class="summary-icon" aria-hidden="true">♙</span><div><small>TRAVELLERS</small><b id="summaryTravellerCounts">—</b><span id="summaryAssistance">—</span></div></article>
+                <article class="trip-summary-item"><span class="summary-icon" aria-hidden="true">◇</span><div><small>TRIP PREFERENCE</small><b id="summaryTripType">—</b><span id="summaryRequirements">—</span></div></article>
+              </div>
+              <div class="form-alert summary-error" id="tripSummaryError" role="alert" aria-live="assertive" hidden></div>
+              <p class="analysis-status" id="tripAnalysisStatus" role="status" aria-live="polite" hidden></p>
+              <div class="summary-actions">
+                <button class="btn btn-outline" type="button" id="editTripBtn">← Edit Trip</button>
+                <button class="btn btn-primary" type="button" id="analyzeTripBtn">Analyze My Trip <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          </form>
+        </section>
+
+        <section class="view-section" id="journey" aria-labelledby="journeyTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">WEATHER-AWARE TRAVEL INFORMATION</p><h1 id="journeyTitle">Journey intelligence</h1><p class="page-subtitle">Review the latest real forecast and indicative route response from your completed analysis.</p></div>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>＋ <span>New trip</span></a>
+          </div>
+          <div class="analysis-success" id="analysisSuccess" role="status" aria-live="polite" hidden></div>
+          <div class="trip-storage-alert" id="tripStorageAlert" role="alert" hidden></div>
+          <section class="results-section hidden" id="results" aria-labelledby="resultTitle">
+            <div class="results-top"><div><div class="eyebrow">YOUR WINTER BRIEFING</div><h2 id="resultTitle">Your journey safety report</h2><p id="routeSummary"></p></div><button class="btn btn-outline" id="downloadBtn" type="button">↓ Download trip report</button></div>
+            <div class="score-grid">
+              <article class="score-card"><div class="score-head"><span>HUMAN COMFORT & SAFETY</span><b aria-hidden="true">♙</b></div><div class="score-value" id="humanScore">--<small>/100</small></div><div class="score-track"><i id="humanBar"></i></div><p id="humanSummary">Preparing your personal precautions.</p></article>
+              <article class="score-card"><div class="score-head"><span>VEHICLE READINESS</span><b aria-hidden="true">🚘</b></div><div class="score-value" id="vehicleScore">--<small>/100</small></div><div class="score-track"><i id="vehicleBar"></i></div><p id="vehicleSummary">Preparing your vehicle checklist.</p></article>
+              <article class="score-card"><div class="score-head"><span>WEATHER & ROUTE</span><b aria-hidden="true">⌁</b></div><div class="score-value" id="routeScore">--<small>/100</small></div><div class="score-track"><i id="routeBar"></i></div><p id="routeRiskSummary">Checking destination conditions.</p></article>
+            </div>
+            <div class="insight-grid">
+              <article class="panel weather-panel">
+                <div class="panel-title"><div><span class="panel-kicker">OPEN-METEO MODEL CONDITIONS</span><h3>Weather intelligence</h3></div><span class="weather-symbol" id="weatherIcon" aria-hidden="true">☁</span></div>
+                <div class="weather-place-line"><span>API destination</span><b id="weatherDestination">—</b></div>
+                <div class="weather-main"><div><b id="temperature">Not provided</b><span id="weatherDescription">Weather data not loaded</span></div><div class="weather-meta"><span>Feels like <b id="feelsLike">Not provided</b></span><span>Travel-date low / high <b id="weatherDailyRange">Not provided</b></span></div></div>
+                <div class="weather-details">
+                  <div><small>RELATIVE HUMIDITY</small><b id="humidity">Not provided</b></div>
+                  <div><small>WIND SPEED</small><b id="wind">Not provided</b></div>
+                  <div><small>WIND DIRECTION</small><b id="windDirection">Not provided</b></div>
+                  <div><small>CURRENT PRECIPITATION*</small><b id="currentPrecipitation">Not provided</b></div>
+                  <div><small>TRAVEL-DATE RAIN PROBABILITY</small><b id="rainProbability">Not provided</b></div>
+                  <div><small>SEA-LEVEL PRESSURE</small><b id="pressure">Not provided</b></div>
+                  <div><small>FORECAST VISIBILITY</small><b id="visibility">Not provided</b></div>
+                  <div><small>TRAVEL-DATE SUNRISE</small><b id="sunrise">Not provided</b></div>
+                  <div><small>TRAVEL-DATE SUNSET</small><b id="sunset">Not provided</b></div>
+                  <div><small>SELECTED TRAVEL DATE</small><b id="forecastDate">—</b></div>
+                </div>
+                <p class="weather-timestamp" id="currentWeatherTimestamp">Timestamp unavailable</p>
+                <p class="weather-visibility-note">*Current precipitation is the provider's current model value. Visibility is a forecast estimate for the selected destination and departure hour, not observed road visibility.</p>
+                <p class="data-note" id="weatherSource">Weather data will appear after analysis. Forecast availability depends on the selected date.</p>
+              </article>
+              <article class="panel route-panel">
+                <div class="panel-title"><div><span class="panel-kicker">ROUTE OVERVIEW</span><h3>Journey snapshot</h3></div><span class="panel-badge">ROAD TRAVEL</span></div>
+                <div class="route-line"><span class="route-dot" aria-hidden="true"></span><div><small>FROM</small><b id="routeFrom">—</b></div></div>
+                <div class="route-line"><span class="route-dot destination" aria-hidden="true"></span><div><small>TO</small><b id="routeTo">—</b></div></div>
+                <div class="route-stats"><div><small>EST. DISTANCE</small><b id="distance">--</b></div><div><small>ROUTE DURATION</small><b id="duration">--</b></div></div>
+                <div class="journey-route-metadata">
+                  <div><small>TRAVEL DATE</small><b id="journeyRouteDate">—</b></div>
+                  <div><small>DEPARTURE</small><b id="journeyDepartureTime">—</b></div>
+                  <div><small>JOURNEY TYPE</small><b id="journeyDirection">—</b></div>
+                </div>
+                <p class="journey-route-legs" id="journeyRouteLegs" hidden></p>
+                <p class="data-note" id="routeNote">Route estimate is indicative. Check live traffic, road closures and local advisories before departure.</p>
+              </article>
+            </div>
+
+            <section class="journey-safety-module" aria-labelledby="journeySafetyTitle">
+              <div class="journey-module-heading">
+                <div><p class="eyebrow">ROUTE & FOG SAFETY INTELLIGENCE</p><h2 id="journeySafetyTitle">Journey readiness</h2><p>Transparent observations from this trip's OSRM estimate and selected-date Open-Meteo forecast—not a validated risk score.</p></div>
+                <a class="btn btn-secondary" href="#risk-analysis" data-view="risk-analysis">View risk analysis <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="journey-visibility-card" id="journeyVisibilityCard">
+                <div class="journey-visibility-main">
+                  <span class="journey-visibility-icon" aria-hidden="true">🌫️</span>
+                  <div><small>SELECTED-HOUR FORECAST VISIBILITY</small><b id="journeyVisibilityValue">Not provided</b><span id="journeyVisibilityCategory">Unavailable</span></div>
+                </div>
+                <p id="journeyVisibilityExplanation">Visibility category appears when the selected-hour forecast value is available.</p>
+                <div class="journey-visibility-thresholds">
+                  <span><b>Good</b> ≥ 10 km</span>
+                  <span><b>Reduced</b> ≥ 5 km and &lt; 10 km</span>
+                  <span><b>Poor</b> &lt; 5 km</span>
+                </div>
+                <p class="journey-module-disclaimer">This is model-based visibility at the selected destination and departure hour. It does not detect real-time fog or describe observed road visibility.</p>
+              </div>
+
+              <div class="journey-weather-summary-grid" id="journeyWeatherSummary"></div>
+
+              <div class="journey-readiness-layout">
+                <article class="journey-readiness-card">
+                  <p class="panel-kicker">RULE-BASED SUMMARY</p>
+                  <h3 id="journeyReadinessStatus">Awaiting a completed trip</h3>
+                  <p id="journeyReadinessSummary">Analyze a trip to see route and forecast findings.</p>
+                  <div class="journey-readiness-facts" id="journeyReadinessFacts"></div>
+                </article>
+                <article class="journey-missing-card" id="journeyMissingDataSection" hidden>
+                  <p class="panel-kicker">DATA QUALITY</p>
+                  <h3>Unavailable forecast fields</h3>
+                  <ul id="journeyMissingData"></ul>
+                </article>
+              </div>
+
+              <section class="journey-concerns-section" aria-labelledby="journeyConcernsTitle">
+                <div class="journey-subheading"><div><p class="panel-kicker">TRIGGERED CONDITIONS</p><h3 id="journeyConcernsTitle">Weather concerns to consider</h3><p>Each item shows the forecast value and prototype rule behind it.</p></div></div>
+                <div class="journey-concerns-grid" id="journeyWeatherConcerns"></div>
+              </section>
+
+              <section class="journey-driving-section" aria-labelledby="journeyDrivingTitle">
+                <div class="journey-subheading"><div><p class="panel-kicker">PRACTICAL PREPARATION</p><h3 id="journeyDrivingTitle">Fog and winter driving safety</h3></div></div>
+                <div class="journey-driving-grid" id="journeyDrivingTips"></div>
+              </section>
+
+              <aside class="journey-railway-note" aria-label="Railway disruption monitoring status">
+                <span aria-hidden="true">ⓘ</span><p><b>Railway monitoring unavailable.</b> No supported railway status API is connected, so train delays and disruptions are not reported.</p>
+              </aside>
+            </section>
+          </section>
+
+          <section class="weather-forecast-section" aria-labelledby="weatherForecastTitle">
+            <div class="weather-section-heading">
+              <div><span class="panel-kicker">OPEN-METEO DAILY OUTLOOK</span><h3 id="weatherForecastTitle">Available forecast period</h3><p id="forecastRangeNote">The selected-date forecast and available forecast days appear after a successful analysis.</p></div>
+              <span class="forecast-period-badge" id="forecastPeriodBadge">No forecast loaded</span>
+            </div>
+            <div class="weather-forecast-grid" id="weatherForecastGrid" aria-live="polite"></div>
+          </section>
+
+          <section class="weather-interpretation-section" aria-labelledby="weatherInterpretationTitle">
+            <div class="weather-section-heading">
+              <div><span class="panel-kicker">TRANSPARENT FORECAST RULES</span><h3 id="weatherInterpretationTitle">Weather conditions to consider</h3><p>Rule-based observations from the returned forecast. These are not official warnings or road-condition reports.</p></div>
+            </div>
+            <div class="weather-interpretation-grid" id="weatherInterpretationList">
+              <p class="empty-state">Weather interpretation appears after a successful forecast response.</p>
+            </div>
+            <p class="weather-rule-disclaimer">Forecasts describe modeled atmospheric conditions only. They do not confirm road visibility, slippery surfaces, closures, or current conditions along the route.</p>
+          </section>
+
+          <section class="protection-section" id="protection">
+            <div class="section-heading"><div><div class="eyebrow">CURRENT PROTOTYPE GUIDANCE</div><h2>Trip preparation notes</h2><p>General advice appears here alongside the dedicated Human and Vehicle Protection modules.</p></div></div>
+            <div class="protection-grid">
+              <article class="panel checklist-panel"><div class="panel-title"><div><span class="panel-kicker">FOR EVERY TRAVELLER</span><h3>Human winter care</h3></div><span class="panel-emoji" aria-hidden="true">🧣</span></div><div id="humanTips" class="tip-list"><div class="empty-state">Run a trip analysis to see the current prototype's general winter-care notes.</div></div></article>
+              <article class="panel checklist-panel"><div class="panel-title"><div><span class="panel-kicker">FOR YOUR VEHICLE</span><h3>Vehicle readiness</h3></div><span class="panel-emoji" aria-hidden="true">🚙</span></div><div id="vehicleTips" class="tip-list"><div class="empty-state">Run a trip analysis to see the current prototype's general vehicle notes.</div></div></article>
+            </div>
+          </section>
+
+          <section class="road-safety">
+            <div class="road-copy"><div class="eyebrow">TRAVEL SMARTER</div><h2>Cold is one factor.<br><em>The whole route matters.</em></h2><p>Mountain roads, dense fog, rain, snow and reduced visibility can change a journey quickly. Check official and local guidance before departure.</p></div>
+            <div class="road-cards">
+              <article class="road-card"><span aria-hidden="true">🌫️</span><b>Fog & visibility</b><p>Slow down, use appropriate lights and increase following distance when visibility is poor.</p></article>
+              <article class="road-card"><span aria-hidden="true">⛰️</span><b>Mountain roads</b><p>Check local road advisories, closures, tyre condition and whether your vehicle is suitable.</p></article>
+              <article class="road-card"><span aria-hidden="true">🌨️</span><b>Snow & ice</b><p>Check official warnings. Avoid travel on unsafe roads and carry suitable emergency supplies.</p></article>
+            </div>
+          </section>
+
+          <aside class="disclaimer"><span aria-hidden="true">ⓘ</span><p><b>Safety note:</b> FrostGuard 360 is a planning prototype, not a medical, mechanical or emergency service. Scores are illustrative decision-support indicators, not certified risk predictions. Weather forecasts may not include road-surface conditions, fog or local closures. Follow official weather, traffic and emergency advisories, and consult a qualified mechanic for vehicle-specific advice.</p></aside>
+        </section>
+
+        <section class="view-section risk-analysis-view" id="risk-analysis" aria-labelledby="riskAnalysisTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">EXPLAINABLE WINTER TRAVEL RULES</p><h1 id="riskAnalysisTitle">Transparent Risk Analysis</h1><p class="page-subtitle">Category-by-category findings from this trip's forecast, traveller plan, vehicle checklist, and route analysis. No composite score is used.</p></div>
+          </div>
+          <article class="risk-empty-state dashboard-card" id="riskAnalysisEmpty">
+            <span class="placeholder-icon green-icon" aria-hidden="true">◇</span>
+            <p class="eyebrow">TRIP DETAILS NEEDED</p>
+            <h2>Analyze a trip to review its risk findings.</h2>
+            <p>Risk categories use actual available trip data. Missing weather, traveller, vehicle, or route information is shown as unavailable.</p>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>Plan a trip <span aria-hidden="true">→</span></a>
+          </article>
+          <div id="riskAnalysisContent" hidden>
+            <aside class="risk-stale-notice" id="riskStaleNotice" role="status" aria-live="polite" hidden>
+              <div><b>Showing the last analyzed trip</b><p>Planner details have changed since this assessment. Re-analyze the trip to refresh these findings; this page remains tied to the previous successful analysis until then.</p></div>
+              <a class="btn btn-secondary" href="#planner" data-view="planner">Review trip details</a>
+            </aside>
+            <article class="risk-overall-card" aria-labelledby="riskOverallTitle" aria-live="polite">
+              <div class="risk-overall-heading">
+                <div><p class="eyebrow">OVERALL TRIP ASSESSMENT</p><h2 id="riskOverallTitle">Assessment unavailable</h2></div>
+                <span class="risk-status-badge risk-level--unavailable" id="riskOverallBadge">Unavailable</span>
+              </div>
+              <p class="risk-overall-summary" id="riskOverallSummary"></p>
+              <p class="risk-overall-method" id="riskOverallMethod">Overall status reflects the highest triggered category; missing data is listed below.</p>
+              <section class="risk-overall-missing" id="riskOverallMissingSection" aria-labelledby="riskMissingTitle" hidden>
+                <h3 id="riskMissingTitle">Missing or partial information</h3>
+                <ul id="riskOverallMissing"></ul>
+              </section>
+              <p class="risk-overall-disclaimer">A risk category is a prototype planning concern, not an official alert, validated prediction, medical/mechanical diagnosis, or statement that a route is safe.</p>
+            </article>
+
+            <section class="risk-category-section" aria-labelledby="riskCategoriesTitle">
+              <div class="risk-section-heading"><div><p class="eyebrow">FIVE TRANSPARENT CATEGORIES</p><h2 id="riskCategoriesTitle">What influenced this assessment</h2><p>Each finding shows the actual returned value, configured rule, and suggested preparation.</p></div></div>
+              <div class="risk-category-grid" id="riskCategoryGrid"></div>
+            </section>
+
+            <details class="risk-rules-card">
+              <summary>Show the rules and thresholds used</summary>
+              <ul id="riskRulesList"></ul>
+              <p>These are prototype awareness rules, not scientifically validated risk scores or official government warnings. Forecast data is model-based and not an observation of road conditions.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="view-section human-protection-view" id="human-protection" aria-labelledby="humanProtectionTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">PEOPLE-FIRST PREPARATION</p><h1 id="humanProtectionTitle">Human protection</h1><p class="page-subtitle">Practical, weather-aware preparation for the travellers on your latest analyzed trip.</p></div>
+          </div>
+          <article class="human-empty-state dashboard-card" id="humanProtectionEmpty">
+            <span class="placeholder-icon cyan-icon" aria-hidden="true">♙</span>
+            <p class="eyebrow">TRIP DETAILS NEEDED</p>
+            <h2>Analyze a trip to build your traveller plan.</h2>
+            <p>Human Protection uses traveller counts already entered in the trip planner and the selected-trip Open-Meteo forecast. You do not need to enter traveller details again.</p>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>Plan a trip <span aria-hidden="true">→</span></a>
+          </article>
+
+          <div id="humanProtectionContent" hidden>
+            <section class="human-trip-summary dashboard-card" aria-labelledby="humanTripSummaryTitle">
+              <div class="human-section-heading">
+                <div><p class="eyebrow">LATEST ANALYZED TRIP</p><h2 id="humanTripSummaryTitle">Traveller summary</h2><p id="humanTripRoute">—</p></div>
+                <span class="human-trip-date" id="humanTripDate">—</span>
+              </div>
+              <div class="human-summary-metrics">
+                <div><small>TOTAL TRAVELLERS</small><b id="humanTotalCount">—</b></div>
+                <div><small>ADULTS</small><b id="humanAdultCount">—</b></div>
+                <div><small>CHILDREN</small><b id="humanChildrenCount">—</b></div>
+                <div><small>SENIOR CITIZENS</small><b id="humanSeniorCount">—</b></div>
+              </div>
+              <div class="human-assistance-note"><b>Special assistance requirements</b><p id="humanAssistance">—</p></div>
+            </section>
+
+            <section class="human-weather-context" aria-labelledby="humanWeatherTitle">
+              <div class="human-section-heading">
+                <div><p class="eyebrow">SELECTED-TRIP FORECAST</p><h2 id="humanWeatherTitle">Clothing for the expected conditions</h2><p id="humanThermalSummary">Recommendations are based on the selected date and departure-hour forecast where available.</p></div>
+              </div>
+              <div class="human-weather-metrics">
+                <article class="human-weather-metric"><span aria-hidden="true">🌡️</span><small>TRAVEL-DATE LOW / HIGH</small><b id="humanDailyRange">Not provided</b></article>
+                <article class="human-weather-metric"><span aria-hidden="true">🧣</span><small>DEPARTURE FEELS-LIKE</small><b id="humanDepartureFeelsLike">Not provided</b></article>
+                <article class="human-weather-metric"><span aria-hidden="true">⌖</span><small>FORECAST LOCATION</small><b id="humanWeatherLocation">Not provided</b></article>
+              </div>
+              <div class="human-traveller-grid" id="humanTravellerCards"></div>
+            </section>
+
+            <section class="human-module-section" aria-labelledby="humanSafetyTitle">
+              <div class="human-section-heading"><div><p class="eyebrow">COLD-WEATHER AWARENESS</p><h2 id="humanSafetyTitle">Stay warm, dry and prepared</h2><p>General safety information only—not medical diagnosis or treatment.</p></div></div>
+              <div class="human-guidance-grid" id="humanSafetyGuidance"></div>
+            </section>
+
+            <section class="human-module-section human-checklist-section" aria-labelledby="humanChecklistTitle">
+              <div class="human-section-heading"><div><p class="eyebrow">BEFORE YOU LEAVE</p><h2 id="humanChecklistTitle">Emergency preparedness checklist</h2><p>Check items as you prepare. Progress is kept only in this page session.</p></div></div>
+              <div class="human-checklist-progress-copy"><b id="humanChecklistProgressText">0 of 11 complete</b><span id="humanChecklistPercent">0%</span></div>
+              <div class="human-progress-track" id="humanChecklistProgress" role="progressbar" aria-label="Emergency checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="humanChecklistProgressBar"></span></div>
+              <div class="human-checklist-grid" id="humanChecklist"></div>
+            </section>
+
+            <section class="human-module-section" aria-labelledby="humanWeatherAdviceTitle">
+              <div class="human-section-heading"><div><p class="eyebrow">RULE-BASED FORECAST REVIEW</p><h2 id="humanWeatherAdviceTitle">Weather-aware preparation</h2><p>Each note shows the selected-trip forecast value behind it. These are not official alerts.</p></div></div>
+              <div class="human-weather-advice-grid" id="humanWeatherAdvice"></div>
+              <p class="human-module-disclaimer">Forecast visibility is a model estimate for the selected destination and departure hour, not actual observed road visibility. These rules do not report road closures or route conditions.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-section vehicle-protection-view" id="vehicle-protection" aria-labelledby="vehicleProtectionTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">VEHICLE-READY WINTER TRAVEL</p><h1 id="vehicleProtectionTitle">Vehicle protection</h1><p class="page-subtitle">Preparation based on the vehicle and forecast in your latest successfully analyzed trip.</p></div>
+          </div>
+          <article class="vehicle-empty-state dashboard-card" id="vehicleProtectionEmpty">
+            <span class="placeholder-icon blue-icon" aria-hidden="true">▰</span>
+            <p class="eyebrow">TRIP DETAILS NEEDED</p>
+            <h2>Analyze a trip to build your vehicle plan.</h2>
+            <p>Vehicle Protection reuses the vehicle and fuel details from your trip planner. It does not infer specifications for your make or model.</p>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>Plan a trip <span aria-hidden="true">→</span></a>
+          </article>
+
+          <div id="vehicleProtectionContent" hidden>
+            <section class="vehicle-summary dashboard-card" aria-labelledby="vehicleSummaryTitle">
+              <div class="vehicle-section-heading">
+                <div><p class="eyebrow">LATEST ANALYZED TRIP</p><h2 id="vehicleSummaryTitle">Vehicle summary</h2><p id="vehicleTripRoute">—</p></div>
+                <span class="vehicle-trip-date" id="vehicleTripDate">—</span>
+              </div>
+              <div class="vehicle-summary-grid">
+                <article><span aria-hidden="true">▰</span><small>VEHICLE TYPE</small><b id="vehicleTypeSummary">Not provided</b></article>
+                <article><span aria-hidden="true">⛽</span><small>FUEL / POWER</small><b id="vehicleFuelSummary">Not provided</b></article>
+                <article><span aria-hidden="true">✧</span><small>BRAND & MODEL</small><b id="vehicleModelSummary">Not provided</b></article>
+              </div>
+              <p class="vehicle-data-note">Brand and model are trip-planner entries only. No technical specifications or manufacturer compatibility are inferred.</p>
+            </section>
+
+            <section class="vehicle-weather-context" aria-labelledby="vehicleWeatherTitle">
+              <div class="vehicle-section-heading"><div><p class="eyebrow">SELECTED-TRIP FORECAST</p><h2 id="vehicleWeatherTitle">Temperature and conditions</h2><p id="vehicleWeatherContextNote">Selected-date weather values are shown as returned; missing readings are not estimated.</p></div></div>
+              <div class="vehicle-weather-metrics">
+                <article><small>FORECAST DESTINATION</small><b id="vehicleWeatherLocation">Not provided</b></article>
+                <article><small>TRAVEL DATE</small><b id="vehicleWeatherDate">Not provided</b></article>
+                <article><small>MIN / MAX TEMPERATURE</small><b id="vehicleWeatherRange">Not provided</b></article>
+                <article><small>DEPARTURE FEELS-LIKE</small><b id="vehicleWeatherFeelsLike">Not provided</b></article>
+                <article><small>WEATHER CONDITION</small><b id="vehicleWeatherCondition">Not provided</b></article>
+              </div>
+              <div class="vehicle-weather-advice-grid" id="vehicleWeatherAdvice"></div>
+              <p class="vehicle-weather-disclaimer">Forecasts are not mechanical diagnoses or observations of road condition. Follow current local travel information.</p>
+            </section>
+
+            <section class="vehicle-module-section" aria-labelledby="vehicleRecommendationsTitle">
+              <div class="vehicle-section-heading"><div><p class="eyebrow">FUEL-SPECIFIC PREPARATION</p><h2 id="vehicleRecommendationsTitle">Checks for this powertrain</h2><p id="vehicleRecommendationSubtitle">Guidance is general. Confirm the exact procedure and approved products in the owner's manual.</p></div></div>
+              <div class="vehicle-recommendation-grid" id="vehicleRecommendations"></div>
+            </section>
+
+            <section class="vehicle-module-section vehicle-checklist-section" aria-labelledby="vehicleChecklistTitle">
+              <div class="vehicle-section-heading"><div><p class="eyebrow">BEFORE DEPARTURE</p><h2 id="vehicleChecklistTitle">Vehicle readiness checklist</h2><p>Check items as you prepare. Progress remains in this page session only; where applicable items are marked not applicable.</p></div></div>
+              <div class="vehicle-checklist-progress-copy"><b id="vehicleChecklistProgressText">0 of 11 complete</b><span id="vehicleChecklistPercent">0%</span></div>
+              <div class="vehicle-progress-track" id="vehicleChecklistProgress" role="progressbar" aria-label="Vehicle readiness checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="vehicleChecklistProgressBar"></span></div>
+              <div class="vehicle-checklist-grid" id="vehicleChecklist"></div>
+            </section>
+
+            <section class="vehicle-module-section" aria-labelledby="vehicleKitTitle">
+              <div class="vehicle-section-heading"><div><p class="eyebrow">PREPARE FOR DELAYS</p><h2 id="vehicleKitTitle">Winter emergency kit</h2><p>Carry items appropriate to your vehicle and journey; follow local rules for roadside equipment.</p></div></div>
+              <div class="vehicle-kit-grid" id="vehicleEmergencyKit"></div>
+              <p class="vehicle-kit-note" id="vehicleKitAdaptationNote"></p>
+            </section>
+
+            <section class="vehicle-module-section vehicle-warning-section" aria-labelledby="vehicleWarningsTitle">
+              <div class="vehicle-section-heading"><div><p class="eyebrow">IMPORTANT SAFETY LIMITS</p><h2 id="vehicleWarningsTitle">Work safely and know when to stop</h2><p>This module offers preparation reminders, not mechanical diagnosis.</p></div></div>
+              <div class="vehicle-warning-grid" id="vehicleSafetyWarnings"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-section notifications-view" id="notifications" aria-labelledby="notificationsTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">IN-APP UPDATES · NO EXTERNAL MESSAGES</p><h1 id="notificationsTitle">Notification center</h1><p class="page-subtitle">Review saved-trip preparation reminders and findings generated from your rule-based trip analysis.</p></div>
+            <button class="btn btn-secondary" id="refreshNotificationsBtn" type="button">Refresh notifications</button>
+          </div>
+          <article class="dashboard-card notification-preferences-card">
+            <div class="notification-preference-copy">
+              <span class="settings-icon" aria-hidden="true">◷</span>
+              <div><b>Trip reminders</b><p>Optional in-app reminders for upcoming saved trips. Disabled by default; no email, SMS, push, or background monitoring is used.</p></div>
+            </div>
+            <label class="notification-toggle" for="remindersEnabled">
+              <span id="reminderPreferenceLabel">Reminders off</span>
+              <input id="remindersEnabled" type="checkbox" aria-describedby="notificationSystemNote" />
+              <span class="notification-toggle-track" aria-hidden="true"></span>
+            </label>
+          </article>
+          <p class="notification-system-note" id="notificationSystemNote">Reminder schedule: traveller preparation, vehicle readiness, and emergency kit when a trip is within 7 days; forecast and visibility review when it is within 1 day. Items are generated only when you open this center, change the preference, or successfully analyze/save a trip. Opening this center evaluates saved analysis only; re-analyze to update forecasts. Forecast findings are not observed road conditions.</p>
+          <div class="notification-filter-row" role="group" aria-label="Filter notifications">
+            <button class="notification-filter is-selected" type="button" data-notification-filter="all" aria-pressed="true">All</button>
+            <button class="notification-filter" type="button" data-notification-filter="unread" aria-pressed="false">Unread</button>
+            <button class="notification-filter" type="button" data-notification-filter="weather" aria-pressed="false">Weather</button>
+            <button class="notification-filter" type="button" data-notification-filter="human" aria-pressed="false">Human Safety</button>
+            <button class="notification-filter" type="button" data-notification-filter="vehicle" aria-pressed="false">Vehicle Safety</button>
+            <button class="notification-filter" type="button" data-notification-filter="journey" aria-pressed="false">Journey Risk</button>
+          </div>
+          <p class="notification-loading" id="notificationsLoading" role="status" aria-live="polite" hidden>Refreshing your in-app notifications…</p>
+          <div class="notification-error" id="notificationsError" role="alert" hidden></div>
+          <div class="notification-empty-state dashboard-card" id="notificationsEmpty" hidden>
+            <span class="empty-list-icon" aria-hidden="true">♢</span>
+            <b id="notificationsEmptyTitle">No notifications yet</b>
+            <p id="notificationsEmptyText">Analyze and save a trip to see rule-based findings. Enable reminders if you want upcoming-trip prompts.</p>
+          </div>
+          <div class="notification-list" id="notificationList" aria-live="polite" aria-relevant="additions text"></div>
+        </section>
+
+        <section class="view-section assistant-view" id="assistant" aria-labelledby="assistantTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">TRIP-GROUNDED GUIDANCE</p><h1 id="assistantTitle">AI Safety Assistant</h1><p class="page-subtitle">Ask about your latest analyzed trip. Responses require the server-side Bedrock service; no sample AI answers are shown.</p></div>
+          </div>
+          <div class="assistant-context-status" id="assistantContextStatus" role="status" aria-live="polite">
+            <span class="assistant-status-indicator" aria-hidden="true"></span>
+            <div><b id="assistantStatusTitle">Trip analysis required</b><p id="assistantStatusText">Analyze a trip to enable personalized questions.</p></div>
+            <a class="btn btn-secondary" id="assistantReanalyzeLink" href="#planner" data-view="planner" data-new-trip hidden>Plan or re-analyze trip</a>
+          </div>
+          <section class="assistant-chat-shell" aria-label="AI Safety Assistant chat">
+            <div class="assistant-conversation" id="assistantConversation" aria-live="polite" aria-relevant="additions text">
+              <article class="assistant-message assistant-message--assistant">
+                <span class="assistant-message-avatar" aria-hidden="true">✧</span>
+                <div class="assistant-message-content"><b>Welcome to your trip safety assistant</b><p>After a successful trip analysis, I can explain the returned forecast and your existing preparation findings. Forecasts are not observed road conditions.</p></div>
+              </article>
+            </div>
+            <section class="assistant-suggestions" aria-labelledby="assistantSuggestionsTitle">
+              <div class="assistant-section-heading"><p class="panel-kicker">SUGGESTED QUESTIONS</p><h2 id="assistantSuggestionsTitle">Start with a trip question</h2></div>
+              <div class="assistant-suggestion-grid">
+                <button class="assistant-suggestion" type="button" data-assistant-question="What are the biggest risks in my winter trip?">What are the biggest risks in my winter trip?</button>
+                <button class="assistant-suggestion" type="button" data-assistant-question="What should children and seniors carry?">What should children and seniors carry?</button>
+                <button class="assistant-suggestion" type="button" data-assistant-question="How should I prepare my vehicle?">How should I prepare my vehicle?</button>
+                <button class="assistant-suggestion" type="button" data-assistant-question="Is my forecast visibility suitable for driving?">Is my forecast visibility suitable for driving?</button>
+                <button class="assistant-suggestion assistant-suggestion--wide" type="button" data-assistant-question="Give me a pre-departure checklist.">Give me a pre-departure checklist.</button>
+              </div>
+            </section>
+            <form class="assistant-composer" id="assistantForm">
+              <label for="assistantInput">Ask about your latest analyzed trip</label>
+              <textarea id="assistantInput" name="question" rows="3" maxlength="1200" placeholder="For example: Which forecast condition should I prepare for first?" required></textarea>
+              <div class="assistant-composer-footer">
+                <p>Trip context is sent to Bedrock through this server when you ask. Chat history stays in this page session; the app does not save it.</p>
+                <button class="btn btn-primary" type="submit" id="assistantSendButton"><span id="assistantSendLabel">Send question</span><span aria-hidden="true">→</span></button>
+              </div>
+              <p class="assistant-loading" id="assistantLoading" role="status" aria-live="polite" hidden><span class="assistant-spinner" aria-hidden="true"></span>Contacting the configured Bedrock service…</p>
+              <p class="assistant-request-error" id="assistantRequestError" role="alert" hidden></p>
+            </form>
+            <p class="assistant-safety-note">General planning guidance only—not medical or mechanical diagnosis. It cannot confirm safe roads, live traffic, closures, actual visibility, railway status, or official warnings. Follow local authorities for severe conditions.</p>
+          </section>
+        </section>
+
+        <section class="view-section saved-trips-view" id="trips" aria-labelledby="tripsTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">LOCAL DEVICE STORAGE · NO ACCOUNTS</p><h1 id="tripsTitle">My trips</h1><p class="page-subtitle">Successfully analyzed trips are stored in the local FrostGuard database on this device. No account or per-user privacy boundary is provided.</p></div>
+            <a class="btn btn-primary" href="#planner" data-view="planner" data-new-trip>＋ <span>New trip</span></a>
+          </div>
+          <article class="dashboard-card trips-list-card">
+            <div class="card-heading"><div><p class="eyebrow">SAVED ANALYSES</p><h2>Recent saved trips</h2></div><span class="session-count" id="tripsSessionCount">Loading…</span></div>
+            <p class="saved-trips-loading" id="savedTripsLoading" role="status" aria-live="polite">Loading saved trips…</p>
+            <div class="saved-trips-error" id="savedTripsError" role="alert" hidden><p id="savedTripsErrorMessage"></p><button class="btn btn-secondary" id="retrySavedTripsBtn" type="button">Retry</button></div>
+            <div class="trips-empty-state" id="tripsEmpty" hidden><span class="empty-list-icon" aria-hidden="true">▤</span><b>No saved trips yet</b><p>A trip is saved here only after its weather, route, and safety analysis completes successfully.</p><a class="btn btn-secondary" href="#planner" data-view="planner" data-new-trip>Plan your first trip</a></div>
+            <div class="trips-list" id="tripsList" hidden></div>
+          </article>
+          <section class="saved-trip-details dashboard-card" id="savedTripDetails" aria-labelledby="savedTripDetailsTitle" hidden>
+            <div class="saved-trip-detail-heading"><div><p class="eyebrow">SAVED TRIP DETAILS</p><h2 id="savedTripDetailsTitle">Trip details</h2></div><button class="btn btn-outline" id="closeSavedTripDetailsBtn" type="button">Close</button></div>
+            <p class="saved-trip-detail-loading" id="savedTripDetailLoading" role="status" aria-live="polite" hidden>Loading trip details…</p>
+            <p class="saved-trip-detail-error" id="savedTripDetailError" role="alert" hidden></p>
+            <div id="savedTripDetailContent"></div>
+          </section>
+        </section>
+
+        <section class="view-section" id="settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">WORKSPACE INFORMATION</p><h1 id="settingsTitle">Settings</h1><p class="page-subtitle">Settings and account preferences are not implemented in this prototype.</p></div></div>
+          <article class="dashboard-card settings-card"><div class="settings-row"><span class="settings-icon" aria-hidden="true">◈</span><div><b>Data and privacy</b><p>Successfully analyzed trips are saved in a local SQLite database. This prototype has no accounts or per-user access controls; anyone with access to this app's local database can view saved trips. Location names and coordinates are sent to Open-Meteo and OSRM when requested.</p></div><span class="settings-badge">LOCAL STORAGE</span></div><div class="settings-row"><span class="settings-icon" aria-hidden="true">☁</span><div><b>Weather provider</b><p>Open-Meteo forecast data is requested when a trip is analyzed. No forecast is loaded automatically.</p></div><span class="settings-badge">ON REQUEST</span></div><div class="settings-row"><span class="settings-icon" aria-hidden="true">⌁</span><div><b>Route provider</b><p>OSRM provides an indicative route estimate when a trip is analyzed.</p></div><span class="settings-badge">ON REQUEST</span></div></article>
+        </section>
+
+        <footer class="app-footer"><a href="#overview" data-view="overview" class="footer-brand-link">❄ FrostGuard 360</a><span>Winter travel planning prototype · Follow official local advisories.</span></footer>
+      </main>
+    </div>
+  </div>
+  <script src="risk-analysis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
